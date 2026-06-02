@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KansyTrade CC - Secure Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0a0f, #1a1a2e);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .glow-gold {
+      text-shadow: 0 0 25px #ffd700;
+    }
+    .allocation-bar {
+      height: 22px;
+      background: linear-gradient(to right, 
+        #f7931a 0% 42%, 
+        #627eea 42% 84%, 
+        #26a17b 84% 89%, 
+        #26a17b 89% 94%, 
+        #ff69b4 94% 100%);
+      border-radius: 9999px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .crypto-icon {
+      width: 48px;
+      height: 48px;
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+    .nav-active {
+      color: #fcd34d;
+      border-bottom: 3px solid #fcd34d;
+    }
+  </style>
+</head>
+<body class="p-4 pb-24">
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="max-w-md mx-auto pt-20">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold tracking-widest text-amber-400">KANSYTRADE <span class="text-white">CC</span></h1>
+      <p class="text-white/70 mt-2">Secure Vault</p>
+    </div>
+
+    <div class="glass rounded-3xl p-8">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Client Login</h2>
+      
+      <div class="space-y-5">
+        <div>
+          <label class="block text-white/70 text-sm mb-2">Email Address</label>
+          <input id="email" type="email" value="hcanales0903@gmail.com"
+                 class="w-full bg-black/50 border border-white/20 rounded-2xl px-5 py-4 focus:outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-white/70 text-sm mb-2">Password</label>
+          <input id="password" type="password" value="HC202612"
+                 class="w-full bg-black/50 border border-white/20 rounded-2xl px-5 py-4 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <button onclick="handleLogin()" 
+                class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-bold py-4 rounded-2xl hover:scale-105 transition-all">
+          LOGIN TO PORTFOLIO
+        </button>
+      </div>
+
+      <p class="text-center text-white/40 text-xs mt-6">
+        Client ID: 2574812924
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP (Hidden initially) ==================== -->
+  <div id="main-app" class="max-w-2xl mx-auto hidden">
+
+    <!-- Top Navigation -->
+    <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-widest text-amber-400">KANSYTRADE <span class="text-white">CC</span></h1>
+      </div>
+      <button onclick="handleLogout()" 
+              class="text-red-400 hover:text-red-500 flex items-center gap-2 text-sm">
+        <i class="fas fa-sign-out-alt"></i> LOGOUT
+      </button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-black/90 border-t border-white/20 max-w-2xl mx-auto">
+      <div class="flex text-xs">
+        <button onclick="showPage('dashboard')" id="nav-dashboard"
+                class="flex-1 py-4 flex flex-col items-center nav-active">
+          <i class="fas fa-wallet text-xl"></i>
+          <span class="mt-1">Portfolio</span>
+        </button>
+        <button onclick="showPage('cashier')" id="nav-cashier"
+                class="flex-1 py-4 flex flex-col items-center">
+          <i class="fas fa-cash-register text-xl"></i>
+          <span class="mt-1">Cashier</span>
+        </button>
+        <button onclick="showPage('help')" id="nav-help"
+                class="flex-1 py-4 flex flex-col items-center">
+          <i class="fas fa-headset text-xl"></i>
+          <span class="mt-1">Help</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <div id="page-dashboard">
+
+      <!-- Portfolio Value -->
+      <div class="glass rounded-3xl p-8 mb-8 text-center border border-white/10">
+        <p class="text-white/70 text-sm tracking-[2px] mb-2">PORTFOLIO VALUE</p>
+        <h2 class="text-6xl font-bold text-emerald-400 glow-gold my-2">
+          $4,457,558.56
+        </h2>
+        <p class="text-white/60 text-sm">
+          As of: June 02, 2026 • All values in USD
+        </p>
+      </div>
+
+      <!-- Asset Allocation -->
+      <div class="glass rounded-3xl p-8 mb-8">
+        <h3 class="text-lg font-semibold mb-5 flex items-center gap-3">
+          <i class="fas fa-chart-pie text-amber-400"></i> ASSET ALLOCATION
+        </h3>
+        <div class="allocation-bar mb-6"></div>
+        <div class="grid grid-cols-4 gap-4 text-center text-sm">
+          <div><div class="text-amber-400 font-bold text-2xl">42%</div><div class="text-amber-400 text-xs mt-1">BTC</div></div>
+          <div><div class="text-blue-400 font-bold text-2xl">42%</div><div class="text-blue-400 text-xs mt-1">ETH</div></div>
+          <div><div class="text-emerald-400 font-bold text-2xl">5%</div><div class="text-emerald-400 text-xs mt-1">USDT</div></div>
+          <div><div class="text-pink-400 font-bold text-2xl">5%</div><div class="text-pink-400 text-xs mt-1">USDC</div></div>
+        </div>
+      </div>
+
+      <!-- Holdings -->
+      <div class="glass rounded-3xl p-8 mb-8">
+        <h3 class="text-lg font-semibold mb-6 flex items-center gap-3">
+          <i class="fas fa-coins text-white"></i> HOLDINGS
+        </h3>
+        <div class="space-y-6" id="holdings"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CASHIER PAGE (Deposit / Withdrawal) ==================== -->
+    <div id="page-cashier" class="hidden">
+
+      <div class="glass rounded-3xl p-8">
+        <h3 class="text-2xl font-semibold mb-8 text-center">Cashier</h3>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <button onclick="showTab('deposit')" id="tab-deposit"
+                  class="py-4 rounded-2xl font-bold bg-emerald-500/20 border border-emerald-500 nav-active">DEPOSIT</button>
+          <button onclick="showTab('withdrawal')" id="tab-withdrawal"
+                  class="py-4 rounded-2xl font-bold bg-red-500/20 border border-red-500">WITHDRAW</button>
+        </div>
+
+        <!-- Deposit Form -->
+        <div id="deposit-form">
+          <div class="space-y-6">
+            <div>
+              <label class="block text-white/70 mb-2">Select Asset</label>
+              <select class="w-full bg-black/70 border border-white/30 rounded-2xl px-5 py-4">
+                <option>BTC - Bitcoin</option>
+                <option>ETH - Ethereum</option>
+                <option>USDT - Tether</option>
+                <option>USDC - USD Coin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-white/70 mb-2">Amount</label>
+              <input type="text" placeholder="0.00" 
+                     class="w-full bg-black/70 border border-white/30 rounded-2xl px-5 py-4 text-2xl">
+            </div>
+            <button class="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-5 rounded-2xl text-lg">
+              CONFIRM DEPOSIT
+            </button>
+            <p class="text-center text-white/50 text-sm">Processing time: 10-30 minutes</p>
+          </div>
+        </div>
+
+        <!-- Withdrawal Form -->
+        <div id="withdrawal-form" class="hidden">
+          <div class="space-y-6">
+            <div>
+              <label class="block text-white/70 mb-2">Select Asset</label>
+              <select class="w-full bg-black/70 border border-white/30 rounded-2xl px-5 py-4">
+                <option>BTC - Bitcoin</option>
+                <option>ETH - Ethereum</option>
+                <option>USDT - Tether</option>
+                <option>USDC - USD Coin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-white/70 mb-2">Amount</label>
+              <input type="text" placeholder="0.00" 
+                     class="w-full bg-black/70 border border-white/30 rounded-2xl px-5 py-4 text-2xl">
+            </div>
+            <div>
+              <label class="block text-white/70 mb-2">Wallet Address</label>
+              <input type="text" placeholder="Enter your wallet address" 
+                     class="w-full bg-black/70 border border-white/30 rounded-2xl px-5 py-4">
+            </div>
+            <button class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-5 rounded-2xl text-lg">
+              CONFIRM WITHDRAWAL
+            </button>
+            <p class="text-center text-white/50 text-sm">Withdrawal fee: 0.0005 BTC / Network fee applies</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HELP PAGE ==================== -->
+    <div id="page-help" class="hidden glass rounded-3xl p-8 text-center">
+      <div class="py-12">
+        <i class="fas fa-headset text-6xl text-amber-400 mb-6"></i>
+        <h3 class="text-3xl font-semibold mb-4">Need Assistance?</h3>
+        <p class="text-white/70 mb-8">Our support team is available 24/7</p>
+        
+        <button onclick="showSupportEmail()" 
+                class="bg-white/10 hover:bg-white/20 border border-white/30 px-10 py-4 rounded-2xl text-lg font-medium">
+          Contact Support
+        </button>
+        
+        <div id="support-email" class="hidden mt-8 p-6 bg-black/50 rounded-2xl">
+          <p class="text-emerald-400 font-mono">kansytrade.rep@aol.com</p>
+          <p class="text-white/60 text-sm mt-2">We usually reply within 15 minutes</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Login
+    function handleLogin() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (email === "hcanales0903@gmail.com" && password === "HC202612") {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        showPage('dashboard');
+      } else {
+        alert("❌ Incorrect email or password.");
+      }
+    }
+
+    function handleLogout() {
+      if (confirm("Logout from KansyTrade?")) {
+        document.getElementById('main-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('password').value = '';
+      }
+    }
+
+    // Page Navigation
+    function showPage(page) {
+      document.querySelectorAll('#page-dashboard, #page-cashier, #page-help').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+
+      // Update active nav
+      document.querySelectorAll('[id^="nav-"]').forEach(nav => nav.classList.remove('nav-active'));
+      document.getElementById(`nav-${page}`).classList.add('nav-active');
+    }
+
+    // Cashier Tabs
+    function showTab(tab) {
+      document.getElementById('deposit-form').classList.toggle('hidden', tab !== 'deposit');
+      document.getElementById('withdrawal-form').classList.toggle('hidden', tab === 'deposit');
+
+      document.getElementById('tab-deposit').classList.toggle('nav-active', tab === 'deposit');
+      document.getElementById('tab-withdrawal').classList.toggle('nav-active', tab === 'withdrawal');
+    }
+
+    function showSupportEmail() {
+      document.getElementById('support-email').classList.toggle('hidden');
+    }
+
+    // Render Holdings
+    const holdings = [
+      { asset: "BTC", name: "Bitcoin", icon: "https://cryptologos.cc/logos/bitcoin-btc-logo.svg", balance: "39.85", price: "72,000.00", change: "+0.15", value: "2,869,200.00", pct: "64.37", color: "text-amber-400" },
+      { asset: "ETH", name: "Ethereum", icon: "https://cryptologos.cc/logos/ethereum-eth-logo.svg", balance: "540.20", price: "2,000.00", change: "-0.50", value: "1,080,400.00", pct: "24.24", color: "text-blue-400" },
+      { asset: "USDT", name: "Tether", icon: "https://cryptologos.cc/logos/tether-usdt-logo.svg", balance: "222,877.93", price: "1.00", change: "0.00", value: "222,877.93", pct: "5.00", color: "text-emerald-400" },
+      { asset: "USDC", name: "USD Coin", icon: "https://cryptologos.cc/logos/usd-coin-usdc-logo.svg", balance: "223,000.00", price: "1.00", change: "0.00", value: "223,000.00", pct: "5.00", color: "text-pink-400" }
+    ];
+
+    const container = document.getElementById('holdings');
+    holdings.forEach(item => {
+      const div = document.createElement('div');
+      div.className = "flex items-center gap-5 bg-black/40 rounded-2xl p-6 border border-white/10 hover:border-white/30 transition-all";
+      div.innerHTML = `
+        <img src="${item.icon}" class="crypto-icon ${item.color}" alt="${item.asset}">
+        <div class="flex-1">
+          <div class="flex justify-between">
+            <div>
+              <span class="font-bold text-2xl ${item.color}">${item.asset}</span>
+              <span class="block text-white/60 text-sm">${item.name}</span>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-xl">${item.pct}%</div>
+              <div class="text-xs ${parseFloat(item.change) >= 0 ? 'text-emerald-400' : 'text-red-400'}">${item.change}%</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4 mt-4 text-sm">
+            <div><div class="text-white/50 text-xs">Balance</div><div class="font-mono">${item.balance} ${item.asset}</div></div>
+            <div><div class="text-white/50 text-xs">Price</div><div class="font-mono">$${item.price}</div></div>
+            <div><div class="text-white/50 text-xs">Value</div><div class="font-mono font-semibold">$${item.value}</div></div>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html> 
